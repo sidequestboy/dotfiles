@@ -13,6 +13,7 @@ return {
       },
     },
     transparent_background = true,
+    auto_integrations = true,
   },
   config = function(_, opts)
     require('catppuccin').setup(opts)
