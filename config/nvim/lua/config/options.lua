@@ -35,10 +35,6 @@ vim.o.termguicolors = true
 
 -- one line at a time
 vim.opt.mousescroll = 'ver:1,hor:1'
--- treat wrapped lines as one line scrolled
--- vim.opt.smoothscroll = true
-
--- vim.o.colorcolumn = "80"
 
 -- Spaces instead of tabs by default
 vim.o.expandtab = true
@@ -54,10 +50,6 @@ vim.opt.nrformats:append { 'unsigned' }
 -- set invisible chars
 vim.o.list = true
 vim.o.listchars = 'tab:>-'
-
--- don't load netrw
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
 
 vim.g.clipboard = {
   name = 'OSC 52',

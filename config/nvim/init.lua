@@ -28,14 +28,11 @@ require('lazy').setup('plugins', {
     colorscheme = { 'catppuccin' },
   },
   dev = { path = '~/my/code/nvim-plugins' },
-  -- checker = { enabled = true },
   performance = {
     rtp = {
       -- disable some rtp plugins
       disabled_plugins = {
         'gzip',
-        -- "matchit",
-        -- "matchparen",
         'netrwPlugin',
         'tarPlugin',
         'tohtml',

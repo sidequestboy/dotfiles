@@ -20,15 +20,6 @@ vim.diagnostic.config {
       [vim.diagnostic.severity.WARN] = 'WarningMsg',
     },
   },
-  -- underline = {
-  --   severity = {
-  --     min = vim.diagnostic.severity.INFO
-  --   },
-  -- },
   severity_sort = true,
 }
-
-P = function(input)
-  return print(vim.inspect(input))
-end
 

@@ -1,7 +1,5 @@
 return {
   'echasnovski/mini.surround',
-  -- dir = '~/my/code/others/nvim-plugins/mini.surround',
-  -- dev = false,
   version = '*',
   opts = function(_, opts)
     opts.mappings = {

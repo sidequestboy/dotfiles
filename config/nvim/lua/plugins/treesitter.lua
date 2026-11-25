@@ -3,7 +3,6 @@ return {
   'nvim-treesitter/nvim-treesitter',
   dependencies = {
     'nvim-treesitter/nvim-treesitter-textobjects',
-    -- 'JoosepAlviste/nvim-ts-context-commentstring',
     'windwp/nvim-ts-autotag',
   },
   priority = 999,
@@ -38,11 +37,6 @@ return {
     autotag = {
       enable = true,
       enable_close_on_slash = false,
-    },
-
-    context_commentstring = {
-      enable = false,
-      enable_autocmd = false,
     },
 
     -- Autoinstall languages that are not installed. Defaults to false (but you can change for yourself!)

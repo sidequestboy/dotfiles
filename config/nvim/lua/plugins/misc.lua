@@ -1,6 +1,5 @@
 return {
   { 'lewis6991/satellite.nvim' },
-  { 'digitaltoad/vim-pug' },
   {
     'ixru/nvim-markdown',
     config = function()
@@ -15,16 +14,6 @@ return {
       vim.g.mkdp_filetypes = { 'markdown' }
     end,
   },
-  {
-    'glepnir/nerdicons.nvim',
-    cmd = 'NerdIcons',
-    config = function()
-      require('nerdicons').setup {}
-      vim.keymap.set({ 'n' }, '<leader>i', function()
-        vim.cmd 'NerdIcons'
-      end, { desc = 'Nerd [i]cons' })
-    end,
-  },
   -- Git related plugins
   {
     'tpope/vim-fugitive',
@@ -32,13 +21,9 @@ return {
       vim.keymap.set({ 'n' }, '<leader>G', '<cmd>Git | only<cr>', { silent = true, desc = 'fu[G]itive' })
     end,
   },
-  'tpope/vim-rhubarb',
 
   -- Detect tabstop and shiftwidth automatically
   'tpope/vim-sleuth',
-
-  -- NOTE: This is where your plugins related to LSP can be installed.
-  --  The configuration is done below. Search for lspconfig to find it below.
 
   -- Useful plugin to show you pending keybinds.
   { 'folke/which-key.nvim', opts = {} },
@@ -66,37 +51,8 @@ return {
   },
 
   {
-    'pwntester/octo.nvim',
-    enabled = function()
-      return vim.fn.executable 'gh' == 1
-    end,
-
-    dependencies = {
-      'nvim-lua/plenary.nvim',
-      'nvim-telescope/telescope.nvim',
-      'nvim-tree/nvim-web-devicons',
-    },
-    opts = {
-      default_merge_method = 'rebase',
-      default_to_projects_v2 = true,
-      suppress_missing_scope = {
-        projects_v2 = true,
-      },
-    },
-    config = function(_, opts)
-      require('octo').setup(opts)
-    end,
-  },
-
-  {
-    'sindrets/diffview.nvim',
-  },
-
-  {
     -- Set lualine as statusline
     'nvim-lualine/lualine.nvim',
-    -- dir = '~/my/code/others/nvim-plugins/lualine.nvim',
-    -- dev = false,
     priority = 999,
     dependencies = { 'folke/noice.nvim' },
     -- See `:help lualine.txt`
@@ -109,13 +65,11 @@ return {
       },
       extensions = {
         'fugitive',
-        'neo-tree',
+        'nvim-tree',
         'quickfix',
         'toggleterm',
         'man',
-        'nvim-dap-ui',
         'lazy',
-        'fzf',
       },
     },
     config = function(_, opts)
@@ -156,30 +110,5 @@ return {
         show_start = false,
       },
     },
-  },
-
-  -- "gc" to comment visual regions/lines
-  {
-    'numToStr/Comment.nvim',
-    config = function()
-      local opts = {
-        -- pre_hook = require('ts_context_commentstring.integrations.comment_nvim').create_pre_hook(),
-      }
-      require('Comment').setup(opts)
-    end,
-  },
-  {
-    'declancm/maximize.nvim',
-    opts = {},
-    config = function(_, opts)
-      require('maximize').setup(opts)
-      vim.keymap.set('n', '<leader>o', function()
-        require('maximize').toggle()
-      end, { desc = 'make [O]nly window' })
-    end,
-  },
-  { 'echasnovski/mini.ai',  version = '*' },
-  {
-    'stephenway/postcss.vim',
   },
 }
