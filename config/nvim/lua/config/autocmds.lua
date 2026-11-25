@@ -1,9 +1,9 @@
 -- [[ Highlight on yank ]]
--- See `:help vim.highlight.on_yank()`
+-- See `:help vim.hl.on_yank()`
 local highlight_group = vim.api.nvim_create_augroup('YankHighlight', { clear = true })
 vim.api.nvim_create_autocmd('TextYankPost', {
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.on_yank()
   end,
   group = highlight_group,
   pattern = '*',
@@ -11,14 +11,13 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 
 -- quit with 'q' in help pages, quickfix, fugitive
 local quit_group = vim.api.nvim_create_augroup('EasyQuit', { clear = true })
-vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWinEnter' }, {
-  callback = function()
-    if vim.bo.filetype == 'help' or vim.bo.filetype == 'qf' or vim.bo.filetype == 'fugitive' then
-      vim.keymap.set({ 'n', 'v' }, 'q', function()
-        vim.api.nvim_buf_delete(0, {})
-      end, { buffer = true })
-    end
+vim.api.nvim_create_autocmd('FileType', {
+  callback = function(args)
+    vim.keymap.set({ 'n', 'v' }, 'q', function()
+      vim.api.nvim_buf_delete(0, {})
+    end, { buffer = args.buf })
   end,
+  pattern = { 'help', 'qf', 'fugitive' },
   group = quit_group,
 })
 
@@ -26,37 +25,14 @@ local session_group = vim.api.nvim_create_augroup('Session', { clear = true })
 vim.api.nvim_create_autocmd({ 'VimEnter' }, {
   callback = function()
     if vim.fn.argc() == 0 then
-      require('persistence').load()
+      local ok, persistence = pcall(require, 'persistence')
+      if ok then
+        persistence.load()
+      end
     end
   end,
   nested = true,
   group = session_group,
-})
-
-local filetype_group = vim.api.nvim_create_augroup('Filetype', { clear = true })
-vim.api.nvim_create_autocmd({ 'BufRead' }, {
-  callback = function()
-    vim.cmd 'set filetype=javascriptreact'
-  end,
-  pattern = '*src/*.js',
-  group = filetype_group,
-})
-
--- Squarespace templates:
-vim.api.nvim_create_autocmd({ 'BufRead' }, {
-  callback = function()
-    vim.cmd 'set filetype=html'
-  end,
-  pattern = { '*pages/*.page', '*site.region', '*collections/*.item', '*collections/*.list', '*blocks/*.block' },
-  group = filetype_group,
-})
-
-vim.api.nvim_create_autocmd({ 'BufRead' }, {
-  callback = function()
-    vim.cmd 'set filetype=json'
-  end,
-  pattern = { '*pages/*.page.conf', '*collections/*.conf', '*template.conf' },
-  group = filetype_group,
 })
 
 local auto_normal_group = vim.api.nvim_create_augroup('NormalGroup', { clear = true })
@@ -90,16 +66,18 @@ vim.api.nvim_create_autocmd({ 'InsertLeave', 'TextChanged' }, {
 })
 
 local classname_group = vim.api.nvim_create_augroup('ClassNameGroup', { clear = true })
-vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWinEnter' }, {
-  callback = function()
+vim.api.nvim_create_autocmd('FileType', {
+  callback = function(args)
     vim.keymap.set({ 'n' }, '<leader>C', 'vi"A ', {
+      buffer = args.buf,
       desc = 'append to [C]lass list',
     })
     vim.keymap.set({ 'n' }, '<leader>`', '<leader>zr"`va`<leader>za}', {
+      buffer = args.buf,
       remap = true,
       desc = 'replace "" with {``}',
     })
   end,
-  pattern = { '*.html', '*.jsx', '*.tsx', '*.js', '*.ts' },
+  pattern = { 'html', 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
   group = classname_group,
 })
