@@ -17,7 +17,6 @@ return {
       },
       extensions = {
         'fugitive',
-        'nvim-tree',
         'quickfix',
         'toggleterm',
         'man',

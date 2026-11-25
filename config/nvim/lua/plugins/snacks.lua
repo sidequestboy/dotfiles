@@ -5,6 +5,7 @@ return {
   opts = {
     bigfile = { enabled = true },
     quickfile = { enabled = true },
+    explorer = { enabled = true },
     input = { enabled = true },
     notifier = { enabled = true },
     indent = {
@@ -13,6 +14,15 @@ return {
       animate = { enabled = false },
     },
     picker = {
+      sources = {
+        explorer = {
+          -- <C-f> is the explorer toggle, so it closes it instead of scrolling the preview
+          win = {
+            input = { keys = { ['<C-f>'] = { 'close', mode = { 'n', 'i' } } } },
+            list = { keys = { ['<C-f>'] = 'close' } },
+          },
+        },
+      },
       win = {
         input = {
           keys = {
@@ -26,6 +36,19 @@ return {
     },
   },
   keys = {
+    {
+      '<C-f>',
+      function()
+        local explorer = Snacks.picker.get({ source = 'explorer' })[1]
+        if explorer then
+          explorer:close()
+        else
+          Snacks.explorer()
+        end
+      end,
+      mode = { 'n', 'i', 'v' },
+      desc = 'File explorer',
+    },
     {
       '<leader>?',
       function()
