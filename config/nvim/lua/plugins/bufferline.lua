@@ -54,10 +54,10 @@ return {
       vim.cmd 'BufferLineTogglePin'
     end, { desc = '[P]in buffer' })
 
-    vim.keymap.set({ 'n' }, '<tab>', function()
+    vim.keymap.set({ 'n' }, '<S-l>', function()
       vim.cmd 'BufferLineCycleNext'
     end, { desc = 'next buffer' })
-    vim.keymap.set({ 'n' }, '<S-tab>', function()
+    vim.keymap.set({ 'n' }, '<S-h>', function()
       vim.cmd 'BufferLineCyclePrev'
     end, { desc = 'previous buffer' })
   end,

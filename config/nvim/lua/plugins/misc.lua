@@ -41,11 +41,14 @@ return {
         untracked = { text = '│' },
       },
       on_attach = function(bufnr)
-        vim.keymap.set('n', '<leader>gp', require('gitsigns').prev_hunk,
-          { buffer = bufnr, desc = '[G]o to [P]revious Hunk' })
-        vim.keymap.set('n', '<leader>gn', require('gitsigns').next_hunk, { buffer = bufnr, desc = '[G]o to [N]ext Hunk' })
-        vim.keymap.set('n', '<leader>gph', require('gitsigns').preview_hunk,
-          { buffer = bufnr, desc = '[P]review [H]unk' })
+        local gitsigns = require 'gitsigns'
+        vim.keymap.set('n', '[h', function()
+          gitsigns.nav_hunk 'prev'
+        end, { buffer = bufnr, desc = 'Go to previous hunk' })
+        vim.keymap.set('n', ']h', function()
+          gitsigns.nav_hunk 'next'
+        end, { buffer = bufnr, desc = 'Go to next hunk' })
+        vim.keymap.set('n', '<leader>gh', gitsigns.preview_hunk, { buffer = bufnr, desc = 'Preview [G]it [H]unk' })
       end,
     },
   },
