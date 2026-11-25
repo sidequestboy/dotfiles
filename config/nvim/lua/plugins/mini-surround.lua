@@ -1,8 +1,8 @@
 return {
-  'echasnovski/mini.surround',
+  'nvim-mini/mini.surround',
   version = '*',
-  opts = function(_, opts)
-    opts.mappings = {
+  opts = {
+    mappings = {
       add = '<leader>za',
       delete = '<leader>zd', -- Delete surrounding
       find = '<leader>zf', -- Find surrounding (to the right)
@@ -13,6 +13,6 @@ return {
 
       suffix_last = 'l', -- Suffix to search with "prev" method
       suffix_next = 'n', -- Suffix to search with "next" method
-    }
-  end,
+    },
+  },
 }

@@ -4,24 +4,13 @@ return {
   priority = 1000,
   lazy = false,
   opts = {
-    integrations = {
-      gitsigns = true,
-      mason = true,
-      mini = true,
-      native_lsp = {
-        enabled = true,
-        underlines = {
-          errors = { 'undercurl' },
-          hints = { 'undercurl' },
-          warnings = { 'undercurl' },
-          information = { 'undercurl' },
-        },
+    lsp_styles = {
+      underlines = {
+        errors = { 'undercurl' },
+        hints = { 'undercurl' },
+        warnings = { 'undercurl' },
+        information = { 'undercurl' },
       },
-      noice = true,
-      nvimtree = true,
-      semantic_tokens = true,
-      treesitter = true,
-      which_key = true,
     },
     transparent_background = true,
   },

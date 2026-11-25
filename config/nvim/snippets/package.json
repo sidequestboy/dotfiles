@@ -7,55 +7,20 @@
     "snippets": [
       {
         "language": [
-          "plaintext",
-          "markdown",
-          "tex",
-          "html",
-          "global",
-          "all"
-        ],
-        "path": "./snippets/global.json"
-      },
-      {
-        "language": [
-          "html",
-          "jade",
-          "pug",
-          "eruby",
-          "javascriptreact",
-          "htmldjango",
-          "astro"
-        ],
-        "path": "./snippets/html.json"
-      },
-      {
-        "language": [
-          "css",
-          "scss",
-          "sass",
-          "less",
-          "stylus"
-        ],
-        "path": "./snippets/css.json"
-      },
-      {
-        "language": [
           "javascript",
           "javascriptreact",
+          "typescript",
+          "typescriptreact",
           "vue",
           "svelte"
         ],
-        "path": "./snippets/javascript/javascript.json"
+        "path": "./javascript/javascript.json"
       },
       {
         "language": [
-          "typescript",
+          "javascriptreact",
           "typescriptreact"
         ],
-        "path": "./snippets/javascript/typescript.json"
-      },
-      {
-        "language": "javascriptreact",
         "path": "./javascript/react.json"
       }
     ]

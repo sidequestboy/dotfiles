@@ -15,6 +15,9 @@ vim.o.breakindent = true
 -- Save undo history
 vim.o.undofile = true
 
+-- What persistence.nvim saves in a session
+vim.o.sessionoptions = 'buffers,curdir,tabpages,winsize,help,globals,skiprtp'
+
 -- Case-insensitive searching UNLESS \C or capital in search
 vim.o.ignorecase = true
 vim.o.smartcase = true

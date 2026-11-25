@@ -54,7 +54,6 @@ return {
     -- Set lualine as statusline
     'nvim-lualine/lualine.nvim',
     priority = 999,
-    dependencies = { 'folke/noice.nvim' },
     -- See `:help lualine.txt`
     opts = {
       options = {
@@ -71,44 +70,17 @@ return {
         'man',
         'lazy',
       },
-    },
-    config = function(_, opts)
-      vim.opt.showmode = false
-      opts.sections = {
+      sections = {
         lualine_b = {
           'branch',
           'diff',
           { 'diagnostics', sources = { 'nvim_diagnostic' } },
-          {
-            require('noice').api.status.command.get,
-            cond = require('noice').api.status.command.has,
-            color = { fg = '#ff9e64' },
-          },
-          {
-            require('noice').api.status.mode.get,
-            cond = require('noice').api.status.mode.has,
-            color = { fg = '#ff9e64' },
-          },
         },
-      }
-      require('lualine').setup(opts)
-    end,
-  },
-
-  {
-    -- Add indentation guides even on blank lines
-    'lukas-reineke/indent-blankline.nvim',
-    -- Enable `lukas-reineke/indent-blankline.nvim`
-    -- See `:help indent_blankline.txt`
-    main = 'ibl',
-    opts = {
-      indent = {
-        char = '┊',
-      },
-      scope = {
-        char = '┊',
-        show_start = false,
       },
     },
+    config = function(_, opts)
+      vim.opt.showmode = false
+      require('lualine').setup(opts)
+    end,
   },
 }
