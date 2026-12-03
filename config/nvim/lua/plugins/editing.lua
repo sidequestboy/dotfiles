@@ -79,4 +79,8 @@ return {
       },
     },
   },
+
+  {
+    'wuelnerdotexe/vim-astro',
+  },
 }
