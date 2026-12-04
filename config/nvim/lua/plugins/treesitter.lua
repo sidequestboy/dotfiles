@@ -44,11 +44,6 @@ return {
         end,
       })
 
-      -- Node selection, built into neovim as `an` / `in`
-      vim.keymap.set('n', '<c-space>', 'van', { remap = true, desc = 'Select node' })
-      vim.keymap.set('x', '<c-space>', 'an', { remap = true, desc = 'Expand selection to parent node' })
-      vim.keymap.set('x', '<M-space>', 'in', { remap = true, desc = 'Shrink selection to child node' })
-
       require('nvim-treesitter-textobjects').setup {
         select = {
           lookahead = true, -- Automatically jump forward to textobj, similar to targets.vim
