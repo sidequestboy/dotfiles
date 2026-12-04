@@ -1,0 +1,20 @@
+
+new_tab
+layout splits
+enabled_layouts splits
+set_layout_state {"pairs": {"one": 9}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [9], "window_groups": [{"id": 9, "window_ids": [21]}]}}
+cd /Users/jamie/sandystoneworks.com
+
+launch 'kitty-unserialize-data={"id": 21, "cmd_at_shell_startup": "opencode "}'
+focus
+
+new_tab
+layout splits
+enabled_layouts splits
+set_layout_state {"pairs": {"one": 13}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [13], "window_groups": [{"id": 13, "window_ids": [27]}]}}
+cd /Users/jamie/sandystoneworks.com
+
+launch 'kitty-unserialize-data={"id": 27, "cmd_at_shell_startup": "nvim"}'
+focus
+
+focus_tab 1
