@@ -1,0 +1,11 @@
+
+new_tab
+layout splits
+enabled_layouts splits
+set_layout_state {"pairs": {"one": 15}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [15], "window_groups": [{"id": 15, "window_ids": [46]}]}}
+cd /Users/jamie/my/code/beans
+
+launch 'kitty-unserialize-data={"id": 46, "cmd_at_shell_startup": "nvim"}'
+focus
+
+focus_tab 0
