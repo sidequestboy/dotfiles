@@ -27,7 +27,7 @@ SESSIONS_DIR = os.path.expanduser('~/.local/share/kitty/sessions')
 SAVE_OPTIONS = ['--save-only', '--use-foreground-process']
 
 
-def main(args: list[str]) -> str:
+def main() -> str:
     return ''
 
 

@@ -1,4 +1,6 @@
 {
   "extraPaths": ["./kitty-src"],
-  "reportMissingModuleSource": "none"
+  "reportMissingModuleSource": "none",
+  "reportUnusedParameter": "none",
+  "reportUnusedCallResult": "none"
 }
