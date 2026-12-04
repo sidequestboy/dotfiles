@@ -1,0 +1,4 @@
+{
+  "extraPaths": ["./kitty-src"],
+  "reportMissingModuleSource": "none"
+}
