@@ -39,6 +39,26 @@ return {
         lua = { inherit_defaults = true, 'lazydev' },
       },
       providers = {
+        path = {
+          should_show_items = function(ctx)
+            local before = ctx.line:sub(1, ctx.cursor[2])
+            return not before:match '[\'"]@/[^\'"]*$'
+          end,
+        },
+        snippets = {
+          should_show_items = function(ctx)
+            -- keep blink's default: no snippets right after a trigger character like "." or "/"
+            if ctx.trigger.initial_kind == 'trigger_character' then
+              return false
+            end
+            local ok, node = pcall(vim.treesitter.get_node)
+            if not ok or not node then
+              return true
+            end
+            local t = node:type()
+            return t ~= 'string' and t ~= 'string_fragment'
+          end,
+        },
         lazydev = {
           name = 'LazyDev',
           module = 'lazydev.integrations.blink',
