@@ -2,10 +2,10 @@
 new_tab
 layout splits
 enabled_layouts splits
-set_layout_state {"pairs": {"one": 26}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [26], "window_groups": [{"id": 26, "window_ids": [86]}]}}
+set_layout_state {"pairs": {"one": 27}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [], "window_groups": [{"id": 27, "window_ids": [51]}]}}
 cd /Users/jamie
 
-launch 'kitty-unserialize-data={"id": 86, "cmd_at_shell_startup": "brew update && brew upgrade"}'
+launch 'kitty-unserialize-data={"id": 51}'
 focus
 
 focus_tab 0
