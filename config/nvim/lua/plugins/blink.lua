@@ -58,6 +58,17 @@ return {
             local t = node:type()
             return t ~= 'string' and t ~= 'string_fragment'
           end,
+          -- remove duplicates if I have a custom snippet defined.
+          transform_items = function(_, items)
+            local seen, out = {}, {}
+            for _, item in ipairs(items) do
+              if not seen[item.label] then
+                seen[item.label] = true
+                table.insert(out, item)
+              end
+            end
+            return out
+          end,
         },
         lazydev = {
           name = 'LazyDev',

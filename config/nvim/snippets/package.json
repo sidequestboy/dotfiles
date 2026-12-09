@@ -22,6 +22,18 @@
           "typescriptreact"
         ],
         "path": "./javascript/react.json"
+      },
+      {
+        "language": [
+          "html",
+          "javascriptreact",
+          "typescriptreact",
+          "astro",
+          "htmldjango",
+          "eruby",
+          "blade"
+        ],
+        "path": "./html.json"
       }
     ]
   }
