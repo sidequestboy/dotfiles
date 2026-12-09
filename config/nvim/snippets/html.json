@@ -1,12 +1,12 @@
 {
   "img": {
     "prefix": "img",
-    "body": "<img src=\"$1\" width=\"$2\" height=\"$3\" alt=\"$4\" />",
+    "body": "<img src=\"$1\" alt=\"$2\" height=\"$3\" width=\"$4\" />",
     "description": "Defines an image"
   },
   "input": {
     "prefix": "input",
-    "body": "<input type=\"$1\" name=\"$2\" value=\"$3\" />",
+    "body": "<input name=\"$1\" type=\"$2\" value=\"$3\" />",
     "description": "Defines an input field"
   }
 }
