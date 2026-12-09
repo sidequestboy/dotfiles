@@ -33,6 +33,15 @@ return {
         'vue',
       }
 
+      -- Use treesitter for indentation
+      vim.api.nvim_create_autocmd('FileType', {
+        pattern = { 'typescriptreact', 'javascriptreact', 'typescript', 'javascript' },
+        callback = function()
+          vim.treesitter.start()
+          vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end,
+      })
+
       -- Highlight every filetype that has a parser installed
       vim.api.nvim_create_autocmd('FileType', {
         group = vim.api.nvim_create_augroup('treesitter-highlight', { clear = true }),
