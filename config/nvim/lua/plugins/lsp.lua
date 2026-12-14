@@ -15,6 +15,12 @@ return {
       vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('lsp-attach-keymaps', { clear = true }),
         callback = function(args)
+          -- colorizer handles colors; only css_variables can resolve var(--x) defined in other files
+          local client = vim.lsp.get_client_by_id(args.data.client_id)
+          if client and client.name ~= 'css_variables' then
+            vim.lsp.document_color.enable(false, { bufnr = args.buf, client_id = client.id })
+          end
+
           local nmap = function(keys, func, desc, opts)
             opts = vim.tbl_extend('force', { buffer = args.buf, desc = 'LSP: ' .. desc }, opts or {})
             vim.keymap.set('n', keys, func, opts)
@@ -82,7 +88,9 @@ return {
       require('mason-lspconfig').setup {
         ensure_installed = {
           'basedpyright',
+          'biome',
           'cssls',
+          'css_variables',
           'eslint',
           'lua_ls',
           'svelte',
