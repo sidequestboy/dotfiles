@@ -12,13 +12,38 @@ return {
       { 'j-hui/fidget.nvim', opts = {} },
     },
     config = function()
+      -- css_variables scans the project after starting, so its first documentColor reply is empty,
+      -- and nvim-highlight-colors only asks again on edits, scrolls and BufEnter. Retry until it
+      -- has colors, then have nvim-highlight-colors redraw.
+      local function refresh_css_var_colors(client, bufnr, tries)
+        if tries == 0 or not vim.api.nvim_buf_is_valid(bufnr) then
+          return
+        end
+        local params = { textDocument = vim.lsp.util.make_text_document_params(bufnr) }
+        client:request('textDocument/documentColor', params, function(err, result)
+          if not err and result and #result > 0 then
+            local highlight_colors = require 'nvim-highlight-colors'
+            if highlight_colors.is_active() then
+              highlight_colors.turnOn()
+            end
+          else
+            vim.defer_fn(function()
+              refresh_css_var_colors(client, bufnr, tries - 1)
+            end, 500)
+          end
+        end, bufnr)
+      end
+
       vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('lsp-attach-keymaps', { clear = true }),
         callback = function(args)
-          -- colorizer handles colors; only css_variables can resolve var(--x) defined in other files
+          -- nvim-highlight-colors draws LSP colors itself, so turn off nvim's built-in ones
           local client = vim.lsp.get_client_by_id(args.data.client_id)
-          if client and client.name ~= 'css_variables' then
+          if client then
             vim.lsp.document_color.enable(false, { bufnr = args.buf, client_id = client.id })
+            if client.name == 'css_variables' then
+              refresh_css_var_colors(client, args.buf, 20)
+            end
           end
 
           local nmap = function(keys, func, desc, opts)
