@@ -2,10 +2,19 @@
 new_tab
 layout splits
 enabled_layouts splits
-set_layout_state {"pairs": {"one": 1}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [1], "window_groups": [{"id": 1, "window_ids": [1]}]}}
+set_layout_state {"pairs": {"one": 11}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [14], "window_groups": [{"id": 11, "window_ids": [14]}]}}
 cd /Users/jamie/dots
 
-launch 'kitty-unserialize-data={"id": 1, "cmd_at_shell_startup": "nvim"}'
+launch 'kitty-unserialize-data={"id": 14, "cmd_at_shell_startup": ["/opt/homebrew/Cellar/neovim/0.12.7/bin/nvim"]}'
 focus
 
-focus_tab 0
+new_tab
+layout splits
+enabled_layouts splits
+set_layout_state {"pairs": {"one": 12}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [], "window_groups": [{"id": 12, "window_ids": [15]}]}}
+cd /Users/jamie/dots/config/nvim
+
+launch 'kitty-unserialize-data={"id": 15, "cmd_at_shell_startup": "nvim"}'
+focus
+
+focus_tab 1

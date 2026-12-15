@@ -2,19 +2,38 @@
 new_tab
 layout splits
 enabled_layouts splits
-set_layout_state {"pairs": {"one": 21}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [], "window_groups": [{"id": 21, "window_ids": [41]}]}}
+set_layout_state {"pairs": {"one": 6}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [], "window_groups": [{"id": 6, "window_ids": [8]}]}}
 cd /Users/jamie/my/code/beans
 
-launch 'kitty-unserialize-data={"id": 41, "cmd_at_shell_startup": ["/opt/homebrew/Cellar/neovim/0.12.7/bin/nvim"]}'
+launch 'kitty-unserialize-data={"id": 8, "cmd_at_shell_startup": "nvim"}' --var=in_nvim=1
 focus
 
 new_tab
 layout splits
 enabled_layouts splits
-set_layout_state {"pairs": {"one": 22}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [], "window_groups": [{"id": 22, "window_ids": [42]}]}}
+set_layout_state {"pairs": {"one": 7}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [], "window_groups": [{"id": 7, "window_ids": [9]}]}}
 cd /Users/jamie/my/code/beans
 
-launch 'kitty-unserialize-data={"id": 42, "cmd_at_shell_startup": "opencode ."}'
+launch 'kitty-unserialize-data={"id": 9, "cmd_at_shell_startup": ["/opt/homebrew/Cellar/opencode-v2/2.4.5/bin/opencode", "."]}'
 focus
 
-focus_tab 1
+new_tab
+layout splits
+enabled_layouts splits
+set_layout_state {"pairs": {"one": 8, "two": 14}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 1, "active_group_history": [8], "window_groups": [{"id": 8, "window_ids": [10]}, {"id": 14, "window_ids": [21]}]}}
+cd /Users/jamie/my/code/beans
+
+launch 'kitty-unserialize-data={"id": 10, "cmd_at_shell_startup": "npm run dev"}'
+launch 'kitty-unserialize-data={"id": 21}'
+focus
+
+new_tab
+layout splits
+enabled_layouts splits
+set_layout_state {"pairs": {"one": 17}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [], "window_groups": [{"id": 17, "window_ids": [24]}]}}
+cd /Users/jamie/.local/share/goals/beans
+
+launch 'kitty-unserialize-data={"id": 24, "cmd_at_shell_startup": "backlog board"}'
+focus
+
+focus_tab 0
