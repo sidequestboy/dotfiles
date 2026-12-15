@@ -12,7 +12,7 @@ return {
       { 'j-hui/fidget.nvim', opts = {} },
     },
     config = function()
-      -- css_variables scans the project after starting, so its first documentColor reply is empty,
+      -- css_variable_lsp scans the project after starting, so its first documentColor reply can be empty,
       -- and nvim-highlight-colors only asks again on edits, scrolls and BufEnter. Retry until it
       -- has colors, then have nvim-highlight-colors redraw.
       local function refresh_css_var_colors(client, bufnr, tries)
@@ -41,7 +41,7 @@ return {
           local client = vim.lsp.get_client_by_id(args.data.client_id)
           if client then
             vim.lsp.document_color.enable(false, { bufnr = args.buf, client_id = client.id })
-            if client.name == 'css_variables' then
+            if client.name == 'css_variable_lsp' then
               refresh_css_var_colors(client, args.buf, 20)
             end
           end
@@ -109,13 +109,26 @@ return {
       -- sourcekit ships with Xcode, so it isn't installed through mason
       vim.lsp.enable 'sourcekit'
 
+      -- https://github.com/lmn451/css-lsp-rust, not in mason: release binary installed to ~/.local/bin
+      vim.lsp.config('css_variable_lsp', {
+        cmd = {
+          'css-variable-lsp',
+          '--no-suggest-exact-color-variables',
+          -- Keep the default exclusions and skip Next's compiled copies of the stylesheets.
+          '--ignore-globs=**/node_modules/**,**/dist/**,**/out/**,**/.git/**,**/.next/**',
+        },
+        filetypes = { 'css', 'scss', 'sass', 'less' },
+        root_markers = { { 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb' }, '.git' },
+        on_init = require 'config.radix_tokens',
+      })
+      vim.lsp.enable 'css_variable_lsp'
+
       -- Ensure these servers are installed; installed servers are enabled automatically
       require('mason-lspconfig').setup {
         ensure_installed = {
           'basedpyright',
           'biome',
           'cssls',
-          'css_variables',
           'eslint',
           'lua_ls',
           'svelte',
