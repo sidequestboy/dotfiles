@@ -22,3 +22,9 @@ vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagn
 vim.keymap.set({ 'n' }, '<leader>x', function()
   vim.cmd 'bd!'
 end, { desc = '[X] delete buffer' })
+vim.keymap.set({ 'n' }, '<M-s>', function()
+  vim.cmd 'w'
+end)
+
+-- mapping for kitty Command+S save
+vim.keymap.set({ 'i', 'x', 'n', 's' }, '<C-s>', '<cmd>w<cr><esc>', { desc = 'Save File' })

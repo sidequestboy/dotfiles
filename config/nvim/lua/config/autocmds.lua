@@ -81,3 +81,17 @@ vim.api.nvim_create_autocmd('FileType', {
   pattern = { 'html', 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
   group = classname_group,
 })
+
+local kitty_group = vim.api.nvim_create_augroup('KittyUserVars', { clear = true })
+vim.api.nvim_create_autocmd({ 'VimEnter', 'VimResume' }, {
+  group = kitty_group,
+  callback = function()
+    io.stdout:write '\x1b]1337;SetUserVar=in_nvim=MQ==\x07' -- MQ== is base64 for "1"
+  end,
+})
+vim.api.nvim_create_autocmd({ 'VimLeave', 'VimSuspend' }, {
+  group = kitty_group,
+  callback = function()
+    io.stdout:write '\x1b]1337;SetUserVar=in_nvim=\x07'
+  end,
+})
