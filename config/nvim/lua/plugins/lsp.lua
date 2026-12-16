@@ -117,9 +117,20 @@ return {
           -- Keep the default exclusions and skip Next's compiled copies of the stylesheets.
           '--ignore-globs=**/node_modules/**,**/dist/**,**/out/**,**/.git/**,**/.next/**',
         },
-        filetypes = { 'css', 'scss', 'sass', 'less' },
+        filetypes = { 'css', 'scss', 'sass', 'less', 'html', 'vue', 'svelte', 'astro' },
         root_markers = { { 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb' }, '.git' },
         on_init = require 'config.radix_tokens',
+        -- v0.3.10's flag disables the quick fix but still publishes the diagnostic.
+        handlers = {
+          ['textDocument/publishDiagnostics'] = function(err, result, ctx, config)
+            if result and result.diagnostics then
+              result.diagnostics = vim.tbl_filter(function(diagnostic)
+                return diagnostic.code ~= 'css-variable-lsp.literal-color-replaceable'
+              end, result.diagnostics)
+            end
+            return vim.lsp.diagnostic.on_publish_diagnostics(err, result, ctx, config)
+          end,
+        },
       })
       vim.lsp.enable 'css_variable_lsp'
 
