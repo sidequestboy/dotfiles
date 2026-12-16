@@ -2,29 +2,29 @@
 new_tab
 layout splits
 enabled_layouts splits
-set_layout_state {"pairs": {"one": 2}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [], "window_groups": [{"id": 2, "window_ids": [3]}]}}
+set_layout_state {"pairs": {"one": 10}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [], "window_groups": [{"id": 10, "window_ids": [18]}]}}
 cd /Users/jamie/sandystoneworks.com
 
-launch 'kitty-unserialize-data={"id": 3, "cmd_at_shell_startup": ["/opt/homebrew/Cellar/opencode-v2/2.4.5/bin/opencode"]}'
+launch 'kitty-unserialize-data={"id": 18, "cmd_at_shell_startup": "opencode ."}'
 focus
 
 new_tab
 layout splits
 enabled_layouts splits
-set_layout_state {"pairs": {"one": 3}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [], "window_groups": [{"id": 3, "window_ids": [4]}]}}
+set_layout_state {"pairs": {"one": 11}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 0, "active_group_history": [], "window_groups": [{"id": 11, "window_ids": [19]}]}}
 cd /Users/jamie/sandystoneworks.com
 
-launch 'kitty-unserialize-data={"id": 4, "cmd_at_shell_startup": ["/opt/homebrew/Cellar/neovim/0.12.7/bin/nvim"]}'
+launch 'kitty-unserialize-data={"id": 19, "cmd_at_shell_startup": ["/opt/homebrew/Cellar/neovim/0.12.7/bin/nvim"]}' --var=in_nvim=1
 focus
 
 new_tab
 layout splits
 enabled_layouts splits
-set_layout_state {"pairs": {"one": 4, "two": 5}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 1, "active_group_history": [5], "window_groups": [{"id": 4, "window_ids": [5]}, {"id": 5, "window_ids": [6]}]}}
+set_layout_state {"pairs": {"one": 12, "two": 13}, "opts": {"split_axis": "horizontal", "equalize_on_window_close": "n", "proportional": "n"}, "class": "Splits", "all_windows": {"active_group_idx": 1, "active_group_history": [20], "window_groups": [{"id": 12, "window_ids": [20]}, {"id": 13, "window_ids": [21]}]}}
 cd /Users/jamie/sandystoneworks.com
 
-launch 'kitty-unserialize-data={"id": 5, "cmd_at_shell_startup": ["/opt/homebrew/Cellar/node/26.14.0_1/bin/node", "/Users/jamie/sandystoneworks.com/node_modules/.bin/astro", "dev"]}'
-launch 'kitty-unserialize-data={"id": 6}'
+launch 'kitty-unserialize-data={"id": 20, "cmd_at_shell_startup": ["/opt/homebrew/Cellar/node/26.14.0_1/bin/node", "/Users/jamie/sandystoneworks.com/node_modules/.bin/astro", "dev"]}'
+launch 'kitty-unserialize-data={"id": 21}'
 focus
 
 focus_tab 1
